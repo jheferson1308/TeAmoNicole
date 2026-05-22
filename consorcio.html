@@ -4,79 +4,175 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>¡5 Meses de Amor! - Jheferson & Nicole</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* CSS para el diseño y la animación */
-        :root {
-            --color-principal: #FFC0CB; /* Rosa pastel */
-            --color-secundario: #f0e6d2; /* Beige claro */
-            --color-texto: #5c5c5c; /* Gris oscuro */
-        }
-        
-        body {
-            font-family: 'Georgia', serif;
+        * {
             margin: 0;
-            background-color: var(--color-secundario);
-            color: var(--color-texto);
-            text-align: center;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff6b9d;
+            --secondary: #c44569;
+            --accent: #f8b500;
+            --light: #fff5f7;
+            --dark: #2d1b2e;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            color: var(--dark);
             overflow-x: hidden;
         }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px;
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
-        .header {
-            background-color: var(--color-principal);
-            color: white;
-            padding: 60px 20px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .header h1 {
-            font-size: 3rem;
-            margin: 0;
-            letter-spacing: 2px;
-            animation: fadeIn 2s ease-in-out;
-        }
-
-        .header h2 {
-            font-size: 1.5rem;
-            margin-top: 10px;
-            font-weight: normal;
-            animation: fadeIn 2.5s ease-in-out;
-        }
-
-        .header p {
-            font-style: italic;
-            margin-top: 20px;
-            animation: fadeIn 3s ease-in-out;
-        }
-        
-        .header-bg {
-            position: absolute;
+        /* Partículas decorativas */
+        .particles {
+            position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: url('https://via.placeholder.com/1500x800') center/cover no-repeat;
-            filter: brightness(0.7) blur(2px);
-            z-index: -1;
-            transform: scale(1.05);
-            transition: transform 0.5s ease-out;
+            pointer-events: none;
+            z-index: 0;
         }
 
-        .header:hover .header-bg {
-            transform: scale(1);
+        .particle {
+            position: absolute;
+            pointer-events: none;
         }
 
+        .particle::before {
+            content: '♥';
+            color: rgba(255, 107, 157, 0.3);
+            font-size: 1.5rem;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* HEADER */
+        .header {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--gradient-2);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: shine 4s ease-in-out infinite;
+        }
+
+        @keyframes shine {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+
+        .header h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            font-style: italic;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            animation: fadeIn 2s ease-out;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* SECCIONES */
         .section {
-            padding: 60px 20px;
+            padding: 100px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            margin: 30px 0;
+            border-radius: 20px;
             opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 1s ease-out, transform 1s ease-out;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
         }
 
         .section.visible {
@@ -84,211 +180,459 @@
             transform: translateY(0);
         }
 
+        .section:nth-child(odd) {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(240,230,255,0.95));
+            box-shadow: 0 8px 32px rgba(147, 112, 219, 0.2);
+        }
+
+        .section:nth-child(even) {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,240,245,0.95));
+            box-shadow: 0 8px 32px rgba(255, 105, 180, 0.2);
+        }
+
         .section-title {
-            font-size: 2.5rem;
-            color: var(--color-principal);
-            margin-bottom: 20px;
+            font-size: 3rem;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 50px;
             position: relative;
             display: inline-block;
+            width: 100%;
+            text-align: center;
         }
 
         .section-title::after {
             content: '';
             display: block;
-            width: 60%;
-            height: 3px;
-            background-color: var(--color-principal);
-            margin: 10px auto 0;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-3);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* MENSAJE */
+        .message-box {
+            background: linear-gradient(135deg, #667eea15, #764ba215);
+            padding: 40px;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .message-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        }
+
+        .message-box p {
+            margin: 15px 0;
+            color: var(--dark);
+        }
+
+        .message-box p:first-child {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .message-box p:last-child {
+            font-weight: 500;
+            margin-top: 30px;
+        }
+
+        /* TIMELINE */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-2);
+            border-radius: 2px;
         }
 
         .timeline-item {
-            display: flex;
-            align-items: center;
-            margin-bottom: 40px;
-            text-align: left;
+            margin-bottom: 50px;
+            position: relative;
         }
-        
-        .timeline-item:nth-child(even) {
-            flex-direction: row-reverse;
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 0;
+            margin-right: 52%;
             text-align: right;
         }
 
-        .timeline-item img {
-            width: 250px;
-            height: 250px;
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 52%;
+            margin-right: 0;
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 4px solid var(--primary);
             border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid var(--color-principal);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            z-index: 2;
+            box-shadow: 0 0 0 8px rgba(255, 107, 157, 0.1);
         }
 
         .timeline-content {
-            flex: 1;
-            padding: 20px;
-        }
-        
-        .message-box {
-            background-color: #ffffff;
+            background: white;
             padding: 30px;
             border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            font-style: italic;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+        }
+
+        .timeline-content h4 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: #555;
             line-height: 1.6;
         }
 
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        .gallery img {
+        .timeline-img {
             width: 100%;
-            height: 200px;
+            max-width: 300px;
+            height: 300px;
+            border-radius: 15px;
             object-fit: cover;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            margin: 20px 0;
+            border: 3px solid var(--primary);
             transition: transform 0.3s ease;
         }
-        
-        .gallery img:hover {
-            transform: scale(1.05);
+
+        .timeline-img:hover {
+            transform: scale(1.05) rotate(2deg);
         }
 
-        .footer {
-            padding: 40px 20px;
-            background-color: var(--color-principal);
-            color: white;
-            font-style: italic;
+        /* GALERÍA */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
         }
 
-        .music-player {
-            margin-top: 30px;
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(255, 107, 157, 0.4);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-2);
+            opacity: 0;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            gap: 15px;
+            justify-content: center;
+            transition: opacity 0.3s ease;
         }
-        
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 0.9;
+        }
+
+        .gallery-overlay i {
+            color: white;
+            font-size: 3rem;
+        }
+
+        /* REPRODUCTOR DE MÚSICA */
+        .music-player {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 15px 50px rgba(255, 107, 157, 0.4);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .music-player p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
         .music-player audio {
             width: 100%;
-            max-width: 400px;
+            margin-top: 20px;
+            filter: brightness(1.2);
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+        /* FOOTER */
+        .footer {
+            background: var(--gradient-2);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+        }
+
+        .footer .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer p {
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        .heart-animation {
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+            color: var(--accent);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.3); }
+            50% { transform: scale(1); }
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .header h2 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .timeline::before {
+                left: 10px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 50px;
+                margin-right: 0;
+                text-align: left;
+            }
+
+            .timeline-dot {
+                left: 10px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .music-player {
+                padding: 30px 20px;
+            }
+        }
+
+        /* EFECTO NEON */
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(255, 107, 157, 0.5); }
+            50% { text-shadow: 0 0 40px rgba(255, 107, 157, 0.8), 0 0 60px rgba(255, 107, 157, 0.6); }
+        }
+
+        .glow-text {
+            animation: glow 2s ease-in-out infinite;
         }
 
     </style>
 </head>
 <body>
 
+    <div class="particles" id="particles"></div>
+
+    <!-- HEADER -->
     <header class="header">
-        <div class="header-bg" style="background-image: url('https://images.unsplash.com/photo-1517457210137-567a149c4908?q=80&w=2070&auto=format&fit=crop');"></div>
-        <div class="container" style="position: relative; z-index: 1;">
-            <h1>¡5 Meses de Amor y felicidad!</h1>
+        <div class="header-content">
+            <h1 class="glow-text">💗 ¡5 Meses de Amor! 💗</h1>
             <h2>Jheferson & Nicole</h2>
-            <p>En las buenas y en las malas pero siempre juntos.</p>
+            <p>En las buenas y en las malas pero siempre juntos ❤️</p>
+        </div>
+        <div class="scroll-indicator" onclick="document.querySelector('.section').scrollIntoView()">
+            <i class="fas fa-chevron-down"></i>
         </div>
     </header>
-    
+
+    <!-- MENSAJE PRINCIPAL -->
     <section class="section">
         <div class="container">
-            <h3 class="section-title">Para ti, mi amor</h3>
+            <h3 class="section-title">💌 Para ti, mi amor</h3>
             <div class="message-box">
                 <p>Mi niña hermosa y preciosa Nicole:</p>
-                <p>Feliz 5 meses mi amor, eres lo mejor que me ha pasado en la vida desde que llegaste, me sacaste del vacio en el que estaba, sin ti no hubiera sido la misma persona de ahora
-                  siempre te quiero conmigo, no te quiero lejos de mi vida nunca, Te amo, gracias por llegar a mi vida, eres lo mejor que me paso.
-                </p>
-                <p>Te amo con todo mi corazón.</p>
-                <p>Con amor, Jheferson.</p>
+                <p>Feliz 5 meses mi amor, eres lo mejor que me ha pasado en la vida desde que llegaste, me sacaste del vacío en el que estaba, sin ti no hubiera sido la misma persona de ahora. Siempre te quiero conmigo, no te quiero lejos de mi vida nunca.</p>
+                <p>Te amo, gracias por llegar a mi vida, eres lo mejor que me pasó. Eres mi razón de sonreír cada día, mi inspiración, mi todo. Contigo descubrí lo que es el verdadero amor.</p>
+                <p>Te amo con todo mi corazón. <span class="heart-animation">♥</span></p>
+                <p>Con amor infinito,<br>Jheferson.</p>
             </div>
         </div>
     </section>
 
+    <!-- TIMELINE -->
     <section class="section">
         <div class="container">
-            <h3 class="section-title">Nuestros Momentos Juntos</h3>
+            <h3 class="section-title">📅 Nuestros Momentos Juntos</h3>
             <div class="timeline">
                 <div class="timeline-item">
-                    <img src="1imagen.jpg" alt="Foto Mes 1">
+                    <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <h4>Mes 1 </h4>
-                        <p>jaja nuestro primer mes amor no encuentro fotos porque aveces nos loqueamos ambos pero igual lo mejorare amor, en este mes fue el inicio de toda nuestra hisotoria
-
-                        </p>
+                        <h4>🎀 Mes 1 - El Comienzo</h4>
+                        <p>¡Nuestro primer mes, amor! No encuentro fotos porque a veces nos loqueamos ambos, pero igual lo mejoraré. En este mes fue el inicio de toda nuestra historia, el primer encuentro de dos almas destinadas a estar juntas.</p>
                     </div>
                 </div>
                 <div class="timeline-item">
-                    <img src="2imagen.jpg" alt="Foto Mes 2">
+                    <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <h4>Mes 2 </h4>
-                        <p>Nuestro segundo mes amor estuvimos haciendo muchas cosas, exprimentamos cosas nuevas pero como digo siempre juntos</p>
+                        <h4>🌸 Mes 2 - Descubrimiento</h4>
+                        <p>Nuestro segundo mes, amor. Estuvimos haciendo muchas cosas, experimentamos cosas nuevas pero como digo siempre, juntos. Cada momento contigo se convierte en un recuerdo especial.</p>
                     </div>
                 </div>
                 <div class="timeline-item">
-                    <img src="3imagen.jpg" alt="Foto Mes 3">
+                    <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <h4>Mes 3 </h4>
-                        <p>no tengo fotos de ese mes amor, fue el mes de mas peleas pero siempre lo supimos resolver juntos</p>
+                        <h4>⚡ Mes 3 - Pruebas del Amor</h4>
+                        <p>Fue el mes de más peleas pero siempre lo supimos resolver juntos. Los conflictos nos enseñaron que nuestro amor es más fuerte que cualquier obstáculo. Gracias por nunca rendirte.</p>
                     </div>
                 </div>
                 <div class="timeline-item">
-                    <img src="4imagen.jpg" alt="Foto Mes 4">
+                    <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <h4>Mes 4 </h4>
-                        <p>Amor en este mes jugamos a la casita y nos fue bien, me di cuenta de algo y tu tambien que somos el uno para el otro</p>
+                        <h4>🏡 Mes 4 - Certeza</h4>
+                        <p>En este mes jugamos a la casita y nos fue bien. Me di cuenta de algo y tú también, que somos el uno para el otro. Vislumbré nuestro futuro juntos y fue hermoso.</p>
                     </div>
                 </div>
                 <div class="timeline-item">
-                    <img src="5imagen.jpg" alt="Foto Mes 5">
+                    <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <h4>Mes 5 - Nuestro Aniversario</h4>
-                        <p>En este mes basicamente nos hemos dado cuenta ambos que no podesmos vivir el uno sin el otro, que a pesar de todas las peleas buscamos la manera de arreglaro para nunca separnos</p>
+                        <h4>🎉 Mes 5 - Nuestro Aniversario</h4>
+                        <p>En este mes básicamente nos hemos dado cuenta ambos que no podemos vivir el uno sin el otro. Que a pesar de todas las peleas buscamos la manera de arreglarlo para nunca separarnos. Este es solo el comienzo de nuestra aventura.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-  
-
+    <!-- GALERÍA -->
     <section class="section">
         <div class="container">
-            <h3 class="section-title">La cancion que te dedico</h3>
-            <div class="music-player">
-                <p>Escucha esta cancion que te la dedico, te amo</p>
-                <audio controls>
-                    <source src="cancion.mp3" type="audio/mpeg">
-                    Tu navegador no soporta el reproductor de audio.
-                </audio>
+            <h3 class="section-title">🖼️ Galería de Recuerdos</h3>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="1imagen.jpg" alt="Mes 1">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="2imagen.jpg" alt="Mes 2">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="3imagen.jpg" alt="Mes 3">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="4imagen.jpg" alt="Mes 4">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="5imagen.jpg" alt="Mes 5">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="extra.jpg" alt="Foto Extra">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <footer class="footer">
+    <!-- REPRODUCTOR DE MÚSICA -->
+    <section class="section">
         <div class="container">
-            <p>Esto es solo el comienzo. Feliz aniversario, mi amor.</p>
-        </div>
-    </footer>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const sections = document.querySelectorAll('.section');
-            const observer = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, { threshold: 0.3 });
-
-            sections.forEach(section => {
-                observer.observe(section);
-            });
-        });
-    </script>
-</body>
-</html>
+            <h3 class="section-title">🎵 La Canción que te Dedico</h3>
+            <div class="music-player">
+                <p>💕 Escucha esta canción que te la dedico con todo mi amor 💕</p>
+                <audio controls>
+                    <source src="cancion.mp3" type="audio/mpeg">
